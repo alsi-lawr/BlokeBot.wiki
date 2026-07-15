@@ -4,9 +4,9 @@ BlokeBot keeps its operational state local and surfaces runtime problems through
 
 ## Deep dives
 
-- **[State and secrets](State-and-Secrets)** — database, token cache, permissions, persistence, and backups.
-- **[NixOS service](NixOS-Service)** — module options, systemd behavior, firewall, and hardening.
-- **[Runtime health and delivery](Runtime-Health-and-Delivery)** — readiness, alerts, reconnects, and durable public-chat outcomes.
+- **[State and secrets](State-and-Secrets)** - database, token cache, permissions, persistence, and backups.
+- **[NixOS service](NixOS-Service)** - module options, systemd behavior, firewall, and hardening.
+- **[Runtime health and delivery](Runtime-Health-and-Delivery)** - readiness, alerts, reconnects, and durable public-chat outcomes.
 
 Installation-specific paths are summarized below.
 

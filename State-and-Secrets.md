@@ -14,7 +14,7 @@ Back up the database and token cache together when possible. Restrict both to th
 Mount `/data` through a named volume or writable bind mount:
 
 ```console
-docker run --volume blokebot-data:/data …
+docker run --volume blokebot-data:/data ...
 ```
 
 The image runs as its non-root `app` user. A bind-mounted host directory must therefore be writable by that user.

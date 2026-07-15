@@ -6,12 +6,12 @@ Use this index to choose a topic, then follow that topic to its focused guides.
 
 ## Topics
 
-- **[Installation](Installation)** — Docker, Nix, NixOS, and source installation.
-- **[Configuration](Configuration)** — application settings, Twitch OAuth, chat runtimes, and delivery policies.
-- **[Features](Features)** — hosted channels, commands, guessing games, points, and giveaways.
-- **[Operations](Operations)** — state, secrets, runtime health, and durable delivery.
-- **[Development](Development)** — toolchains, formatting, tests, and domain conventions.
-- **[Project status](Project-Status)** — maturity, supported targets, and licensing status.
+- **[Installation](Installation)** - Docker, Nix, NixOS, and source installation.
+- **[Configuration](Configuration)** - application settings, Twitch OAuth, chat runtimes, and delivery policies.
+- **[Features](Features)** - hosted channels, commands, guessing games, points, and giveaways.
+- **[Operations](Operations)** - state, secrets, runtime health, and durable delivery.
+- **[Development](Development)** - toolchains, formatting, tests, and domain conventions.
+- **[Project status](Project-Status)** - maturity, supported targets, and licensing status.
 
 ## First run
 
