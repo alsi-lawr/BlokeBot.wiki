@@ -1,21 +1,26 @@
-# BlokeBot Wiki
+# Welcome to BlokeBot
 
-BlokeBot is a self-hosted Twitch bot and Blazor dashboard for running channel tools while keeping credentials and channel data under your control.
+BlokeBot helps Twitch channel owners and moderators run commands, games, points, giveaways, and other channel tools from one dashboard.
 
-Use this index to choose a topic, then follow that topic to its focused guides.
+If someone has already given you a BlokeBot address, start with the **[User guide](User-Guide)**. You do not need to know how the server works.
 
-## Topics
+## What would you like to do?
 
-- **[Installation](Installation)** - Docker, Nix, NixOS, and source installation.
-- **[Configuration](Configuration)** - application settings, Twitch OAuth, chat runtimes, and delivery policies.
-- **[Features](Features)** - hosted channels, commands, guessing games, points, and giveaways.
-- **[Operations](Operations)** - state, secrets, runtime health, and durable delivery.
-- **[Development](Development)** - toolchains, formatting, tests, and domain conventions.
-- **[Project status](Project-Status)** - maturity, supported targets, and licensing status.
+- **[Sign in and get started](Getting-Started)**
+- **[Find your way around the dashboard](Dashboard-Tour)**
+- **[Add or manage a Twitch channel](Hosted-Channels-and-Access)**
+- **[Connect the bot to Twitch](Connect-the-Bot)**
+- **[Choose and use channel tools](Channel-Tools)**
+- **[Create a custom command](Commands-and-Announcements)**
+- **[Run a guessing game](Guessing-Games)**
+- **[Manage viewer points](Points)**
+- **[Run a giveaway](Giveaways)**
+- **[Understand a warning or offline bot](Help-and-Troubleshooting)**
 
-## First run
+## Do you run the BlokeBot server?
 
-1. Choose a supported path in **[Installation](Installation)**.
-2. Configure Twitch identity and OAuth through **[Configuration](Configuration)**.
-3. Keep the database and token cache durable using **[State and secrets](State-and-Secrets)**.
-4. Open the dashboard and add the channels BlokeBot should host.
+The **[Server owner guide](Server-Owner-Guide)** covers installation, Twitch application settings, storage, backups, and service operation.
+
+## Do you work on BlokeBot itself?
+
+Developer documentation is under **[Development](Development)**.

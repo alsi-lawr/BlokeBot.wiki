@@ -1,26 +1,33 @@
-**[BlokeBot Wiki](Home)**
+**[BlokeBot Help](Home)**
 
-- **[Installation](Installation)**
-  - [Docker](Install-with-Docker)
-  - [Nix](Install-with-Nix)
-  - [NixOS service](NixOS-Service)
-  - [From source](Run-from-Source)
-- **[Configuration](Configuration)**
-  - [Sources and activation](Configuration-Sources)
-  - [Core settings](Core-Configuration)
-  - [Twitch identity and OAuth](Twitch-Identity-and-OAuth)
-  - [Chat runtime](Chat-Runtime)
-  - [Retry and delivery policies](Retry-and-Delivery-Policies)
-- **[Features](Features)**
-  - [Hosted channels and access](Hosted-Channels-and-Access)
+**Start here**
+
+- [User guide](User-Guide)
+  - [Sign in and get started](Getting-Started)
+  - [Dashboard tour](Dashboard-Tour)
+  - [Channels and access](Hosted-Channels-and-Access)
+  - [Connect the bot](Connect-the-Bot)
+  - [Help and troubleshooting](Help-and-Troubleshooting)
+
+**Use channel tools**
+
+- [Channel tools](Channel-Tools)
   - [Commands and announcements](Commands-and-Announcements)
   - [Guessing games](Guessing-Games)
-  - [Points and giveaways](Points-and-Giveaways)
-- **[Operations](Operations)**
-  - [State and secrets](State-and-Secrets)
-  - [Runtime health and delivery](Runtime-Health-and-Delivery)
-- **[Development](Development)**
-  - [Development environment](Development-Environment)
-  - [Build, format, and test](Build-Format-and-Test)
-  - [Domain modelling](Domain-Modelling)
-- **[Project status](Project-Status)**
+  - [Points](Points)
+  - [Giveaways](Giveaways)
+  - [Public leaderboards](Public-Leaderboards)
+
+---
+
+**Run a BlokeBot server**
+
+- [Server owner guide](Server-Owner-Guide)
+  - [Installation](Installation)
+  - [Configuration](Configuration)
+  - [Operations](Operations)
+
+**Contribute**
+
+- [Development](Development)
+- [Project status](Project-Status)

@@ -1,5 +1,7 @@
 # Configuration
 
+This technical section is for the person who runs the BlokeBot server. Most channel owners and moderators do not need these settings.
+
 BlokeBot uses standard ASP.NET Core configuration. Base settings describe the full shape; environment variables and environment-specific files supply deployment values.
 
 ## Deep dives

@@ -1,5 +1,7 @@
 # Operations
 
+This technical section is for the person who maintains the BlokeBot server. Everyday dashboard problems are covered in [Help and troubleshooting](Help-and-Troubleshooting).
+
 BlokeBot keeps its operational state local and surfaces runtime problems through readiness and alert views.
 
 ## Deep dives

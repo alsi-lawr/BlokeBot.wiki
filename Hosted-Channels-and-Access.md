@@ -1,21 +1,48 @@
-# Hosted channels and access
+# Channels and access
 
-A BlokeBot installation can manage multiple Twitch channels from one dashboard.
+BlokeBot can manage more than one Twitch channel. Each channel keeps its own tools, bot connection, points, games, and list of people who can help.
 
-## Channel lifecycle
+## Create your own channel setup
 
-Administrators can add, remove, and select hosted channels. Each channel has its own enabled feature set and runtime state, so commands, guessing, points, and other tools can be introduced independently.
+1. Sign in with the Twitch account that owns the channel.
+2. Select **My channel**.
+3. Open **Channel setup**.
+4. Select **Create channel setup**.
 
-## Roles
+If the button is not available, ask a BlokeBot administrator to give you access.
 
-- **Bot administrators** control installation-wide administration.
-- **Channel operators and trusted moderators** receive channel-scoped access according to configured policy.
-- **Channel creation access** controls who may add new hosted channels.
+## Add a channel as an administrator
 
-Dashboard users authenticate with Twitch. Authorization decisions remain server-side and channel-scoped.
+1. Open **Admin**.
+2. Find **Channels using BlokeBot**.
+3. Enter the channel's Twitch login under **Add a channel**.
+4. Select **Add channel**.
+5. Use **Manage channel** beside that channel to open its setup.
 
-## Bot authorization
+The same list lets an administrator **Start bot**, **Stop bot**, or **Remove** a channel. Removing a channel is a destructive action; confirm that you selected the right channel first.
 
-The host bot uses the installation's Twitch identity. Hosted channels authorize the permissions they need against that application and may optionally connect a custom bot account for supported behavior.
+## Switch channels
 
-The dashboard reports readiness and authorization state rather than pretending unavailable Twitch capabilities are active. OAuth settings are documented in [Twitch identity and OAuth](Twitch-Identity-and-OAuth).
+Use **My channel** for your own channel. Use **Other channels** to choose a channel where you have access. The current channel name appears in the selector.
+
+You may be able to use another channel's tools without being allowed to change its **Channel setup**.
+
+## Let moderators help
+
+A streamer or administrator can open **Channel setup**, then expand **Moderator help**.
+
+1. Turn on **Let moderators help with this channel**.
+2. Choose one access mode:
+   - **All mods** lets every current Twitch moderator help unless they are blocked.
+   - **Allowed list only** limits access to Twitch moderators named in **Allowed mods**.
+3. Add people to **Allowed mods** or **Blocked mods** as needed.
+
+Turning moderator help off does not erase the saved lists.
+
+## Control who may create channels
+
+BlokeBot administrators can open **Admin**, then **Who can create channels**.
+
+- Turn on **Only allow people on the approved list** for a closed list.
+- Add Twitch users under **Approved people**.
+- When the approved-list mode is off, add exceptions under **Blocked people**.

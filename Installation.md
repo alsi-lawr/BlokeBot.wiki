@@ -1,6 +1,8 @@
 # Installation
 
-BlokeBot currently ships through two product-facing installation surfaces: a Dockerfile and a Nix flake. A source workflow is also available for contributors.
+This technical section is for the person who runs the BlokeBot server. Channel owners and moderators can use the [User guide](User-Guide) instead.
+
+BlokeBot currently ships through a Dockerfile and a Nix flake. A source workflow is also available for contributors.
 
 ## Choose a target
 
