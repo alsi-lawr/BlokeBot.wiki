@@ -13,4 +13,4 @@ No prebuilt container image, Windows package-manager package, macOS package, Com
 
 ## Licensing
 
-No licence is currently declared for the repository. Do not infer permission to use, redistribute, or modify the project from its public visibility alone.
+BlokeBot is released under the [MIT License](https://github.com/alsi-lawr/BlokeBot/blob/master/LICENSE). It permits use, modification, redistribution, and commercial use when the copyright and licence notice remains included in copies or substantial portions.
