@@ -26,8 +26,8 @@ nix develop .#simulation -c scripts/capture-simulation-screenshots.sh
 ```
 
 The `Simulation` environment creates a fake signed-in channel with stable sample data, keeps the
-Twitch runtime offline, and needs no Twitch credentials. The command writes candidate files under
-`.agent-workspace/simulation-screenshots/`:
+Twitch runtime offline, and needs no Twitch credentials. The command writes files under
+`assets/simulation/` by default:
 
 - `output/` contains light and dark PNGs for desktop and mobile views.
 - `animations/` contains light and dark animated WebPs for scrolling and sample workflows.
@@ -37,14 +37,14 @@ The final PNGs and WebPs use transparent canvases around their laptop or phone f
 animations include a touch-point marker. Scroll animations run at 30 frames per second and use two
 finger-like eased gestures.
 
-Pass a different `.agent-workspace/` child as the only argument when a separate run is useful:
+Pass a different target directory as the only argument when needed:
 
 ```console
 nix develop .#simulation -c scripts/capture-simulation-screenshots.sh \
-  .agent-workspace/my-capture
+  assets/my-capture
 ```
 
-The command recreates only its generated subdirectories inside the selected scratch child and stops
+The command recreates only its generated subdirectories inside the selected target and stops
 its loopback server when capture finishes.
 
 ## Frontend dependencies
