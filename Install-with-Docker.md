@@ -1,0 +1,55 @@
+# Install with Docker
+
+The repository contains a multi-stage Dockerfile that builds the frontend, publishes BlokeBot, and runs it as a non-root user.
+
+## Build
+
+From the repository root:
+
+```console
+docker build --tag blokebot .
+```
+
+The build uses the locked npm graph, .NET SDK `10.0.301`, and ASP.NET 10 runtime.
+
+## Configure
+
+Create a private environment file:
+
+```dotenv
+TwitchBot__Identity__BotUsername=my-bot
+TwitchBot__Identity__ClientId=public-client-id
+TwitchBot__Identity__ClientSecret=private-client-secret
+TwitchBot__Identity__RedirectUri=https://bot.example.com/oauth/callback
+```
+
+Protect it before use:
+
+```console
+chmod 600 blokebot.env
+```
+
+See [Twitch identity and OAuth](Twitch-Identity-and-OAuth) for redirect and scope details.
+
+## Run
+
+```console
+docker run --rm --init \
+  --publish 8080:8080 \
+  --volume blokebot-data:/data \
+  --env-file blokebot.env \
+  blokebot
+```
+
+Open `http://localhost:8080`.
+
+## Runtime contract
+
+- BlokeBot listens on port `8080`.
+- SQLite state is stored at `/data/blokebot.db`.
+- The OAuth token cache is stored at `/data/twitch.tokens.json`.
+- The process runs as the image's non-root `app` user.
+- `/data` is not an implicit Docker volume; supply a named volume or writable bind mount.
+- Production configuration may also be mounted at `/app/appsettings.Production.json`.
+
+Back up both files under `/data`; see [State and secrets](State-and-Secrets).
