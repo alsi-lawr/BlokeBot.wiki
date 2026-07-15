@@ -44,6 +44,14 @@ nix develop .#simulation -c scripts/capture-simulation-screenshots.sh \
   assets/my-capture
 ```
 
+The default matrix is `scripts/simulation-capture-matrix.json`. It groups screenshot views by theme
+and device, and lists the animated workflows. Supply another matrix without changing the script:
+
+```console
+nix develop .#simulation -c scripts/capture-simulation-screenshots.sh \
+  --matrix path/to/capture-matrix.json
+```
+
 The command recreates only its generated subdirectories inside the selected target and stops
 its loopback server when capture finishes.
 
