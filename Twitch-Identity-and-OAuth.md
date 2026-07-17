@@ -2,6 +2,8 @@
 
 BlokeBot uses one Twitch application identity for dashboard sign-in, the host bot, and hosted-channel authorization.
 
+If you have not created that application yet, start with [Configure a Twitch developer application](Twitch-Developer-Application).
+
 ## Bot identity
 
 | Setting | Shipped value | Notes |

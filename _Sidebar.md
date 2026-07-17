@@ -24,6 +24,7 @@
 
 - [Server owner guide](Server-Owner-Guide)
   - [Installation](Installation)
+  - [Configure a Twitch developer application](Twitch-Developer-Application)
   - [Configuration](Configuration)
   - [Operations](Operations)
 
