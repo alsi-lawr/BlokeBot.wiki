@@ -21,6 +21,18 @@ BlokeBot uses one Twitch developer application for dashboard sign-in, the host b
 
 Twitch's [Register your app guide](https://dev.twitch.tv/docs/authentication/register-app) is the provider reference for these console steps.
 
+## Local development
+
+For a local HTTPS server at `https://localhost:8080`, register the same three paths with that base URL:
+
+```text
+https://localhost:8080/auth/twitch/callback
+https://localhost:8080/oauth/callback
+https://localhost:8080/oauth/channel-bot/callback
+```
+
+Set `TwitchBot:Identity:RedirectUri` to `https://localhost:8080/oauth/callback`. The browser must trust the local development certificate before Twitch can redirect back to BlokeBot. See [Configuration sources](Configuration-Sources#https-with-blokebot-serve) for the Kestrel `serve --config` setup.
+
 ## Configure BlokeBot
 
 Put the client ID and secret under `TwitchBot:Identity`; do not put them under `TwitchWebAuth`.

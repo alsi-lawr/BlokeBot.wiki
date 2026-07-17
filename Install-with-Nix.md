@@ -24,6 +24,14 @@ nix build github:alsi-lawr/BlokeBot#blokebot
 
 The flake exposes both `default` and `blokebot` package/app names. The wrapper finds the immutable application content automatically but does not choose credentials or writable state paths.
 
+To run the explicit `serve` command from the local flake:
+
+```console
+nix run .#blokebot -- serve
+```
+
+`--host` and `--port` create an HTTP listener. To configure a direct HTTPS listener with a certificate, use `serve --config`; see [Configuration sources](Configuration-Sources#https-with-blokebot-serve).
+
 For a direct production-style run, set at least:
 
 ```console
