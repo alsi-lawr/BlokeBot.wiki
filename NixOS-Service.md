@@ -52,6 +52,7 @@ The module fixes Production mode, listener URL, database path, and token-cache p
 
 - User and group: `blokebot`.
 - State directory: `/var/lib/blokebot`, mode `0700`.
+- Custom-bot Data Protection keys: managed automatically in the state directory.
 - Restart policy: `on-failure`.
 - Starts after and wants `network-online.target`.
 - Hardening: `NoNewPrivileges`, private temporary directory, protected home and system paths, and only the state directory writable.

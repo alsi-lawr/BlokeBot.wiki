@@ -10,7 +10,7 @@ A channel needs permission from Twitch before BlokeBot can join its chat. The da
 4. Complete the Twitch window using the account that owns or manages that channel.
 5. Return to BlokeBot and check that it says **The bot can chat in this channel**.
 
-Use **Reconnect channel** when BlokeBot says the Twitch connection needs refreshing. Use **Disconnect** only when you mean to remove that permission.
+Use **Reconnect channel** when BlokeBot says the Twitch connection needs refreshing. **Disconnect channel** clears BlokeBot's local authorization record; the channel flow does not retain a reusable OAuth token set.
 
 ## Connect the main bot account
 
@@ -26,7 +26,7 @@ If the wrong Twitch account was used, select **Disconnect** and connect again wi
 
 ## Use a different bot for one channel
 
-A channel can choose its own bot account instead of the shared one.
+A channel can choose its own bot account instead of the shared one. The server owner does not need to configure encryption first: BlokeBot protects custom-bot credentials automatically in private persistent application state.
 
 1. Open **Channel setup**.
 2. Expand **Use your own bot account**.
@@ -35,6 +35,8 @@ A channel can choose its own bot account instead of the shared one.
 5. Sign in to Twitch as the account that should speak for this channel.
 
 The optional **Whisper responses** section can send supported command replies from that custom bot. Twitch limits how many new people an account can whisper each day; the dashboard shows the remaining amount.
+
+After an upgrade from old plaintext custom-bot credentials, BlokeBot disables the custom bot and shows the channel owner an alert. Follow that alert and connect the custom bot again. See [State and secrets](State-and-Secrets#custom-bot-credentials).
 
 ## Start the bot
 

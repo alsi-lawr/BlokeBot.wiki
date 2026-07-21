@@ -13,7 +13,7 @@ These settings live under `BlokeBot` unless noted otherwise.
 | `CustomCommands:MinimumCooldownSeconds` | `5` | Must be zero or greater |
 | `CustomCommands:AnnouncementSchedulerTickSeconds` | `10` | Must be greater than zero |
 | `Points:MinimumGamblingCooldownSeconds` | `5` | Must be zero or greater |
-| `DatabasePath` | `blokebot.db` | Use an absolute durable path in production |
+| `DatabasePath` | Platform state directory plus `blokebot.db` | An explicit value overrides `--data-dir` for this file |
 
 Example environment overrides:
 
@@ -23,4 +23,4 @@ export BlokeBot__BotStateChangeCooldownSeconds=5
 export BlokeBot__DatabasePath=/srv/blokebot/blokebot.db
 ```
 
-`BlokeBot` options are validated during startup. Deployment-specific storage defaults are listed in [State and secrets](State-and-Secrets).
+`BlokeBot` options are validated during startup. Custom-bot Data Protection keys are not a configuration setting; BlokeBot manages them in private persistent [application state](State-and-Secrets).

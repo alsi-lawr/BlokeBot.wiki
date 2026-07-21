@@ -26,6 +26,8 @@
   - [Installation](Installation)
   - [Configure a Twitch developer application](Twitch-Developer-Application)
   - [Configuration](Configuration)
+  - [HTTPS and reverse proxy](HTTPS-and-Reverse-Proxy)
+  - [State and secrets](State-and-Secrets)
   - [Operations](Operations)
 
 **Contribute**

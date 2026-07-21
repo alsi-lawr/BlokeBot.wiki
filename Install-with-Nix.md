@@ -1,28 +1,28 @@
 # Install with Nix
 
-The locked flake publishes BlokeBot for `x86_64-linux` and `aarch64-linux`.
+The locked flake publishes BlokeBot for `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`.
 
 ## Run without installing
 
 ```console
-nix run github:alsi-lawr/BlokeBot
+nix run github:alsi-lawr/BlokeBot#blokebot -- serve
 ```
 
 ## Install into a profile
 
 ```console
 nix profile install github:alsi-lawr/BlokeBot#blokebot
-BlokeBot
+blokebot serve
 ```
 
 ## Build locally
 
 ```console
 nix build github:alsi-lawr/BlokeBot#blokebot
-./result/bin/BlokeBot
+./result/bin/blokebot serve
 ```
 
-The flake exposes both `default` and `blokebot` package/app names. The wrapper finds the immutable application content automatically but does not choose credentials or writable state paths.
+The flake exposes both `default` and `blokebot` package/app names. The wrapper finds the immutable application content automatically but does not choose Twitch credentials or writable state paths.
 
 To run the explicit `serve` command from the local flake:
 
@@ -37,9 +37,9 @@ For a direct production-style run, set at least:
 ```console
 install -d -m 700 "$HOME/.local/state/blokebot"
 export ASPNETCORE_ENVIRONMENT=Production
-export ASPNETCORE_URLS=http://127.0.0.1:8080
 export BlokeBot__DatabasePath="$HOME/.local/state/blokebot/blokebot.db"
 export TwitchBot__Identity__TokenCachePath="$HOME/.local/state/blokebot/twitch.tokens.json"
+blokebot serve --host 127.0.0.1 --port 8080
 ```
 
-Use the [NixOS service](NixOS-Service) for a managed deployment. Use `nix develop` for the repository's [.NET, Node, and nixfmt development shell](Development-Environment).
+Custom-bot Data Protection keys are managed automatically in private persistent application state. Use the [NixOS service](NixOS-Service) for a managed deployment. Use `nix develop` for the repository's [.NET, Node, and nixfmt development shell](Development-Environment).

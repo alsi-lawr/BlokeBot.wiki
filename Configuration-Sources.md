@@ -1,13 +1,24 @@
 # Configuration sources and runtime activation
 
-## Sources
+## Sources and precedence
 
-1. `src/BlokeBot/appsettings.json` contains non-secret defaults and the configuration shape.
-2. `appsettings.{Environment}.json` overlays the base file for the active ASP.NET environment.
-3. Environment variables override file values; nested keys use `__`.
-4. Standard ASP.NET command-line configuration remains available when launching the executable directly.
+Later sources override earlier ones:
 
-Docker and the NixOS module select `Production`. The source workflow uses the local ASP.NET environment unless explicitly overridden.
+1. `appsettings.json` beside the application contains non-secret defaults and the configuration shape.
+2. `appsettings.{Environment}.json` overlays the base file.
+3. `blokebot serve --config PATH` adds an operator JSON file. A relative path is resolved from the current working directory.
+4. Environment variables override JSON values; nested keys use `__`.
+5. `--host` and `--port` override the listener URL.
+
+The CLI accepts `help`, `version`, and `serve`; it does not treat arbitrary command-line arguments as ASP.NET configuration keys.
+
+Docker and the NixOS module select `Production`. Source and native archive runs use the current ASP.NET environment unless it is explicitly set.
+
+## State-path precedence
+
+For each state file, an explicit `BlokeBot:DatabasePath` or `TwitchBot:Identity:TokenCachePath` wins over `--data-dir`. `--data-dir` supplies only paths that were not explicitly configured; platform defaults supply any paths still unset.
+
+Setting only one explicit path can split state across directories. Verify every resolved path before backup. BlokeBot stores its automatically managed Data Protection keys in private persistent application state; there is no custom-bot key path to configure. See [State and secrets](State-and-Secrets#state-and-backups).
 
 ## Twitch runtime activation
 
@@ -24,34 +35,9 @@ Once activated, BlokeBot validates identity, runtime timing, and retry policy se
 
 ## Recommended deployment split
 
-- Put ordinary values in environment variables or an external production settings file.
-- Put `ClientSecret` and any future secrets in a secret manager or protected environment file.
-- Keep the token cache and database on durable private storage.
+- Put ordinary values in environment variables or an external operator JSON file.
+- Put `ClientSecret` in a secret manager or protected environment file.
+- Keep all application state on durable storage readable only by the service identity.
+- Do not add custom-bot encryption settings; BlokeBot manages them automatically.
 
-## HTTPS with `blokebot serve`
-
-`blokebot serve --host HOST --port PORT` creates an HTTP listener. To serve HTTPS directly from BlokeBot, provide a Kestrel endpoint and certificate through `--config`; do not pass `--host` or `--port`.
-
-```json
-{
-  "Kestrel": {
-    "Endpoints": {
-      "Https": {
-        "Url": "https://localhost:8080",
-        "Certificate": {
-          "Path": "/absolute/path/to/blokebot.pfx"
-        }
-      }
-    }
-  }
-}
-```
-
-Provide the PFX password through a protected environment variable, then start the server:
-
-```console
-export Kestrel__Endpoints__Https__Certificate__Password='private-pfx-password'
-blokebot serve --config /absolute/path/to/https.json --data-dir /absolute/path/to/state
-```
-
-The certificate must be valid for the address that the browser uses. A .NET development certificate is normally for `localhost`, so use `https://localhost:8080`, not `https://127.0.0.1:8080`. Trust the local certificate in the operating system/browser before testing it. For an Internet-facing deployment, use a publicly trusted certificate or terminate TLS at a reverse proxy.
+For public TLS or local HTTPS, see [HTTPS and reverse proxy](HTTPS-and-Reverse-Proxy).
