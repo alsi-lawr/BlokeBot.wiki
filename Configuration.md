@@ -23,3 +23,9 @@ TwitchBot__Identity__ClientId
 ```
 
 Keep client secrets out of Nix expressions, command history, images, and tracked settings. Custom-bot encryption has no operator settings; its keys are managed automatically in private persistent [application state](State-and-Secrets).
+
+## Public help site
+
+`BlokeBotSite:LiveAppUrl` controls the live-app call to action on the Site home page. A missing, blank, or whitespace-only value disables the entire call-to-action section. An absolute HTTP or HTTPS URL enables the section and becomes its link target. Any other value fails Site startup with a configuration error.
+
+The footer on every Site page shows `Site {version}`. This is the `BlokeBot.Site` product version, independent of the running bot version.

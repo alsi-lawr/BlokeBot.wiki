@@ -19,41 +19,29 @@ The shell contains .NET SDK 10, Node 22, npm, and nixfmt.
 
 ## Product screenshots and animations
 
-Run the complete local capture from the repository root:
+Build the deterministic simulation host, then run each Viset capture directly from the repository root:
 
 ```console
-nix develop .#simulation -c scripts/capture-simulation-screenshots.sh
+dotnet build src/BlokeBot.Simulation/BlokeBot.Simulation.csproj --configuration Release
+viset capture capture/screenshots.lua --force
+viset capture capture/home-scroll.lua --force
+viset capture capture/guessing-workflow.lua --force
 ```
 
 The `Simulation` environment creates a fake signed-in channel with stable sample data, keeps the
-Twitch runtime offline, and needs no Twitch credentials. The command writes files under
-`assets/simulation/` by default:
+Twitch runtime offline, and needs no Twitch credentials. The capture scripts start and stop that
+host and write directly to the Site-owned `src/BlokeBot.Site/wwwroot/media/` directory.
 
-- `output/` contains light and dark PNGs for desktop and mobile views.
-- `animations/` contains light and dark animated WebPs for scrolling and sample workflows.
-- `raw/` and `animation-frames/` contain the unframed and intermediate evidence.
+The exact generated inventory is:
 
-The final PNGs and WebPs use transparent canvases around their laptop or phone frames. Phone
-animations include a touch-point marker. Scroll animations run at 30 frames per second and use two
-finger-like eased gestures.
+- **24 PNGs:** every combination of device `laptop` or `phone`, theme `light` or `dark`, and view
+  `home`, `channel-setup`, `custom-commands`, `guessing-leaderboard`, `points-settings`, or `admin`,
+  named `{device}-{theme}-{view}.png`.
+- **8 animated WebPs:** every combination of device `laptop` or `phone`, theme `light` or `dark`,
+  and workflow `home-scroll` or `guessing-workflow`, named `{device}-{theme}-{workflow}.webp`.
 
-Pass a different target directory as the only argument when needed:
-
-```console
-nix develop .#simulation -c scripts/capture-simulation-screenshots.sh \
-  assets/my-capture
-```
-
-The default matrix is `scripts/simulation-capture-matrix.json`. It groups screenshot views by theme
-and device, and lists the animated workflows. Supply another matrix without changing the script:
-
-```console
-nix develop .#simulation -c scripts/capture-simulation-screenshots.sh \
-  --matrix path/to/capture-matrix.json
-```
-
-The command recreates only its generated subdirectories inside the selected target and stops
-its loopback server when capture finishes.
+These 32 files are the complete generated Site media inventory. Viset replaces them in place; there
+is no separate points workflow or copy step.
 
 ## Frontend dependencies
 

@@ -14,6 +14,8 @@ The CLI accepts `help`, `version`, and `serve`; it does not treat arbitrary comm
 
 Docker and the NixOS module select `Production`. Source and native archive runs use the current ASP.NET environment unless it is explicitly set.
 
+For the separate public help Site, set the live-app link with the exact environment key `BlokeBotSite__LiveAppUrl`. Leave it unset or blank to disable the call to action. This Site setting is not an arbitrary `blokebot` CLI configuration argument.
+
 ## State-path precedence
 
 For each state file, an explicit `BlokeBot:DatabasePath` or `TwitchBot:Identity:TokenCachePath` wins over `--data-dir`. `--data-dir` supplies only paths that were not explicitly configured; platform defaults supply any paths still unset.
