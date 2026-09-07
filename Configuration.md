@@ -6,6 +6,8 @@ BlokeBot uses standard ASP.NET Core configuration. Base settings describe the fu
 
 ## Deep dives
 
+- **[Configuration transfer](Configuration-Transfer)** - format-2 exports, imports, and upgrade steps.
+
 - **[Sources and runtime activation](Configuration-Sources)** - precedence, CLI options, state-path overrides, environment-variable names, and runtime activation.
 - **[Core settings](Core-Configuration)** - logging, administrators, cooldowns, and database location.
 - **[Configure a Twitch developer application](Twitch-Developer-Application)** - create the application, register BlokeBot callbacks, and retrieve its client ID and secret.
