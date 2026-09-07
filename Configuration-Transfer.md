@@ -26,10 +26,13 @@ install packages or transfer plugin settings or secrets. Missing references and 
 the whole import. No section is partially applied. Enabled callers require all features used by their
 nested subflows. Disabled valid flows can be stored without enabling their features.
 
-Only unchanged scenarios made with generated portable inputs can be exported. Custom or edited local
-fixtures remain usable locally: recreate a generated scenario or deselect it for export. Viewer/event
-values and secrets are rejected, not anonymized. Runs, traces, invocation contexts, checkpoints,
-simulator results and operational diagnostics are not configuration and do not transfer.
+Scenario export reconstructs the generated portable recipe and requires an exact fixture match.
+Custom, modified or unattested fixtures remain usable locally: recreate a generated scenario or
+deselect it for export. Automation values are checked using their declared types, sensitivity and
+provenance; unsupported identifying types and nonportable resolved inputs are rejected, not anonymized.
+These checks do not detect secrets or real-world identities in arbitrary authored text constants.
+Runs, traces, invocation contexts, checkpoints, simulator results and operational diagnostics are not
+configuration and do not transfer.
 
 The meanings of non-automation sections are unchanged. Complete Overlay URLs still require explicit
 selection, and media-document links require the document to exist on the destination instance.
