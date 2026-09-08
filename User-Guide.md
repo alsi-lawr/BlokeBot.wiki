@@ -15,6 +15,7 @@ You do not need to know how BlokeBot was installed or how its server works to us
 ## Everyday tasks
 
 - [Create commands and announcements](Commands-and-Announcements)
+- [Build, test and reuse automations](https://blokebot.com/automations) — draft scenarios, traces and subflows.
 - [Run a guessing game](Guessing-Games)
 - [Manage points](Points)
 - [Run a giveaway](Giveaways)
